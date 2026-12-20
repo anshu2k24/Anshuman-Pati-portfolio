@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const photos = [
   ["banner.webp", "Mentoring a workshop at DSCE", "36%"],
@@ -19,6 +19,24 @@ export default function PhotoCarousel() {
   const [current, setCurrent] = useState(0);
   const touchStart = useRef(null);
   const [file, caption] = photos[current];
+
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setPlaying(!motion.matches);
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
+    return () => motion.removeEventListener("change", syncMotion);
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      setCurrent((current + 1) % photos.length);
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [current, playing]);
 
   function move(step) {
     setCurrent((index) => (index + step + photos.length) % photos.length);
@@ -61,8 +79,16 @@ export default function PhotoCarousel() {
           aria-label={"View full photo: " + caption}
           className="absolute inset-0 bg-linear-to-t from-black/85 via-transparent to-transparent focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
         />
+        <button
+          type="button"
+          aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+          onClick={() => setPlaying(!playing)}
+          className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full bg-black/55 text-sm text-white hover:bg-black/80"
+        >
+          {playing ? "❚❚" : "▶"}
+        </button>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white sm:p-6">
-          <div aria-live="polite" aria-atomic="true">
+          <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
             <p className="mb-1 font-mono text-xs tracking-widest">{current + 1} / {photos.length}</p>
             <p className="text-sm font-medium sm:text-lg">{caption}</p>
           </div>
