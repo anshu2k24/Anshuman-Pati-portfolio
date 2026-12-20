@@ -53,19 +53,19 @@ export default function About() {
 
           <div className="space-y-9 lg:col-span-8">
             <div className="space-y-5 text-base leading-relaxed text-neutral-700 sm:text-lg">
-              <p className="text-2xl font-medium leading-snug text-neutral-900 sm:text-3xl">
-                I study Information Science and Engineering at Dayananda Sagar College of Engineering in Bengaluru.
+              <p>
+                I’m Anshuman, an Information Science and Engineering student at Dayananda
+                Sagar College of Engineering in Bengaluru. I graduate in 2028.
               </p>
               <p>
-                How do you know a model has forgotten a fact? With nuLLm, I tested whether
-                changing the wording of a question could still bring that fact back. For Shatru,
-                I looked inside Phi-3-mini, tracking how its activations changed across 13 layers
-                when a hidden trigger appeared.
+                What I enjoy most about machine learning is figuring out why a model behaves
+                the way it does. I like taking an idea from a paper, trying it out in code
+                and digging into the results that surprise me.
               </p>
               <p>
-                On Drishti, I led a team of four building a campus safety system. We had 6 GB
-                of GPU memory on a laptop. I combined pose estimation, object detection and
-                segmentation to process live video at 22–25 frames per second.
+                Hackathons are a big part of my life at DSCE. I’ve competed in them,
+                helped organise them with Genesis Club and been on the judging side too.
+                I also host events as part of PsychMic’s emcee team.
               </p>
             </div>
             <TechStack />
