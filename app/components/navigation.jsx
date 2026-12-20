@@ -23,7 +23,7 @@ export default function Navigation({ isMenuOpen, setIsMenuOpen }) {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden md:flex items-center gap-4 lg:gap-7">
           {navItems.map((item) => (
             <Link
               key={item.label}

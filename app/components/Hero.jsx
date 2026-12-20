@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-neutral-900 leading-[1.08]">
+            <h1 className="text-[clamp(2rem,11vw,3rem)] sm:text-6xl lg:text-[min(6.15vw,4.5rem)] font-bold tracking-tight text-neutral-900 leading-[1.08]">
               Anshuman Pati
             </h1>
 
@@ -22,19 +22,19 @@ export default function Hero() {
             </p>
 
             <div className="space-y-3 pt-2">
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <a
                   href="/Anshuman-Pati.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center bg-neutral-900 text-white px-6 py-3.5 text-base font-medium rounded-xl hover:bg-neutral-800 transition-all shadow-sm"
+                  className="inline-flex items-center justify-center bg-neutral-900 text-white px-2.5 min-[360px]:px-4 sm:px-6 py-3.5 text-base font-medium rounded-xl hover:bg-neutral-800 transition-all shadow-sm"
                 >
                   Resume (PDF)
                 </a>
 
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center bg-white text-neutral-800 border border-neutral-300 px-6 py-3.5 text-base font-medium rounded-xl hover:border-neutral-900 hover:text-neutral-900 transition-all shadow-xs"
+                  className="inline-flex items-center justify-center bg-white text-neutral-800 border border-neutral-300 px-2.5 min-[360px]:px-4 sm:px-6 py-3.5 text-base font-medium rounded-xl hover:border-neutral-900 hover:text-neutral-900 transition-all shadow-xs"
                 >
                   Get in touch
                 </a>

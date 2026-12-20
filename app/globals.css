@@ -1,7 +1,17 @@
 @import "tailwindcss";
 
+@theme {
+  --text-xs: 0.875rem;
+  --text-sm: 0.96875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
+}
+
 @layer base {
   body {
+    font-size: var(--text-base);
+    line-height: 1.6;
     background-color: #FAFAF9;
     color: #0F172A;
     -webkit-font-smoothing: antialiased;
@@ -32,4 +42,75 @@
 
 .entry a:hover, .profile-links a:hover {
   text-decoration-color: currentColor;
+}
+
+/* Keep the two curls inside the gutters, including beside the wider hero. */
+@media screen {
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    z-index: 10;
+    pointer-events: none;
+    width: clamp(1.125rem, 50vw - 36rem + 0.875rem, 6rem);
+    height: clamp(9rem, 22vw, 19rem);
+    clip-path: inset(100%);
+    background: linear-gradient(155deg, #ff9685, #ffc65a 45%, #ff98ad);
+    opacity: 0.78;
+    clip-path: shape(
+      from 0% 0%,
+      curve to 88% 32% with 45% 5% / 96% 16%,
+      curve to 26% 61% with 82% 45% / 30% 51%,
+      curve to 0% 100% with 22% 72% / 121% 82%,
+      line to 0% 96%,
+      curve to 16% 61% with 95% 80% / 10% 76%,
+      curve to 76% 31% with 20% 49% / 71% 43%,
+      curve to 0% 5% with 80% 20% / 40% 9%,
+      close
+    );
+  }
+
+  body::before {
+    left: 0;
+    top: 19vh;
+  }
+
+  body::after {
+    right: 0;
+    bottom: 10vh;
+    transform: rotate(180deg);
+    background: linear-gradient(165deg, #50d4b1, #64bafa 55%, #b595fa);
+  }
+
+  #home,
+  footer {
+    position: relative;
+    overflow: clip;
+  }
+
+  #home::before,
+  footer::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: clamp(8rem, 20vw, 18rem);
+    height: 4rem;
+    border-radius: 50%;
+  }
+
+  #home::before {
+    top: 1.25rem;
+    left: 56%;
+    transform: rotate(-5deg);
+    border-bottom: 0.45rem solid #a79afb;
+    box-shadow: 0 5px #a3e8da;
+  }
+
+  footer::after {
+    bottom: -2.6rem;
+    right: 55%;
+    transform: rotate(-4deg);
+    border-top: 0.45rem solid #ff9c95;
+    box-shadow: 0 -5px #ffda80;
+  }
 }
