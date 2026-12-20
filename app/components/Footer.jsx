@@ -8,9 +8,6 @@ export default function Footer() {
           <span>Bengaluru, India</span>
         </div>
 
-        <span className="font-hand text-base text-blue-600">
-          thanks for reading, let us build something great
-        </span>
       </div>
     </footer>
   );

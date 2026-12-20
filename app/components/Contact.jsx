@@ -1,5 +1,7 @@
 "use client";
 
+import Socials from "./Socials";
+
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 
@@ -75,9 +77,6 @@ export default function Contact() {
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
               Get in Touch
             </h2>
-            <span className="font-hand text-2xl text-blue-600">
-              say hello or propose a project
-            </span>
           </div>
           <span className="text-sm font-mono text-neutral-400">Contact</span>
         </div>
@@ -90,7 +89,7 @@ export default function Contact() {
               and applied systems engineering.
             </p>
 
-            <div className="border border-neutral-200 rounded-2xl bg-white p-6 sm:p-7 shadow-xs space-y-5">
+            <div className="space-y-5">
               <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block font-medium">
                 Direct Channels
               </span>
@@ -105,24 +104,7 @@ export default function Contact() {
                 </a>
               </div>
 
-              <div className="pt-4 border-t border-neutral-100 flex gap-5 text-sm font-medium">
-                <a
-                  href="https://github.com/anshu2k24"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-700 hover:text-neutral-900 underline underline-offset-4"
-                >
-                  GitHub →
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/anshu2k24"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-700 hover:text-neutral-900 underline underline-offset-4"
-                >
-                  LinkedIn →
-                </a>
-              </div>
+              <Socials />
             </div>
           </div>
 
@@ -130,14 +112,11 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleContactSubmit}
-              className="border border-neutral-200 rounded-2xl bg-white p-6 sm:p-8 shadow-xs space-y-5"
+              className="space-y-5"
             >
               <div className="flex items-center justify-between border-b border-neutral-100 pb-3 mb-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 font-medium">
                   Send a Direct Message
-                </span>
-                <span className="font-hand text-lg text-blue-600">
-                  reply within 24 hours
                 </span>
               </div>
 

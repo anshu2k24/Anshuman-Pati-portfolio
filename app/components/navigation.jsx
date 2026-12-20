@@ -23,7 +23,7 @@ export default function Navigation({ isMenuOpen, setIsMenuOpen }) {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden md:flex items-center gap-4 lg:gap-7">
           {navItems.map((item) => (
             <Link
               key={item.label}
@@ -35,7 +35,7 @@ export default function Navigation({ isMenuOpen, setIsMenuOpen }) {
           ))}
 
           <a
-            href="https://drive.google.com/file/d/1pSNvC8wb6eBipCeX4HWb0emujOtJHFFa/view?usp=sharing"
+            href="/Anshuman-Pati.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center text-xs font-medium px-4 py-2 rounded-lg border border-neutral-300 text-neutral-900 bg-white hover:bg-neutral-900 hover:text-white hover:border-neutral-900 transition-all shadow-xs"
@@ -71,7 +71,7 @@ export default function Navigation({ isMenuOpen, setIsMenuOpen }) {
               </Link>
             ))}
             <a
-              href="https://drive.google.com/file/d/1pSNvC8wb6eBipCeX4HWb0emujOtJHFFa/view?usp=sharing"
+              href="/Anshuman-Pati.pdf"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsMenuOpen && setIsMenuOpen(false)}
