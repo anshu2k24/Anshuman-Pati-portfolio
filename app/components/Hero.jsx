@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import PhotoCarousel from "./PhotoCarousel";
 
 export default function Hero() {
   return (
-    <section id="home" className="pt-28 sm:pt-36 pb-20">
+    <section id="home" className="pt-24 lg:pt-32 pb-20">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Narrative & Punchy Hook */}
@@ -62,21 +62,8 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Prominent, Larger Workshop Mentorship Photo */}
-          <div className="lg:col-span-6">
-            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-neutral-200/80 shadow-lg bg-neutral-100">
-              <Image
-                src="/images/banner.webp"
-                alt="Anshuman Pati conducting technical mentorship session"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 560px"
-                className="object-cover object-[center_28%]"
-              />
-            </div>
-            <p className="text-sm text-neutral-500 mt-3 text-center">
-              Technical workshop & hackathon mentorship at Dayananda Sagar College of Engineering
-            </p>
+          <div className="order-first min-w-0 lg:order-last lg:col-span-6">
+            <PhotoCarousel />
           </div>
         </div>
       </div>
