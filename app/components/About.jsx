@@ -67,10 +67,6 @@ export default function About() {
                 of GPU memory on a laptop. I combined pose estimation, object detection and
                 segmentation to process live video at 22–25 frames per second.
               </p>
-              <p>
-                Outside of coding, I edit videos for myself and my college club. I can spend
-                a surprising amount of time looking for the right shot to go with a line of voice-over.
-              </p>
             </div>
             <TechStack />
           </div>

@@ -1,6 +1,7 @@
 import { Entry, Section } from "./Entries";
 
 const honors = [
+  ["Lenskart Vision Hacks", "Top 15 nationwide", "Our team placed in the top 15 among 3,000 builders across India with MeetNotes, an offline Android app for meeting notes."],
   ["Udaya 2.0", "2nd place · 2026", "Our team built nuLLm at the DSCE interdepartmental hackathon."],
   ["Altaria v1.0", "1st place · 2026", "Shatru won the Cyber and AI track at this 24-hour hackathon."],
   ["ACM India Summer School", "IISc Bangalore · 2026", "One of 100 students selected nationwide for the programme in Edge AI and Robotics."],

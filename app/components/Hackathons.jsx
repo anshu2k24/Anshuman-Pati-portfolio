@@ -2,6 +2,11 @@ import { Entry, Section } from "./Entries";
 
 const hackathons = [
   {
+    event: "Lenskart Vision Hacks",
+    project: "We built MeetNotes, an Android app that turns meeting transcripts into summaries, decisions and action items. It runs offline on the phone.",
+    achievement: "Top 15 out of 3,000 builders across India",
+  },
+  {
     event: "Udaya 2.0",
     project: "nuLLm · Testing whether language models forget targeted information.",
     achievement: "2nd place",
