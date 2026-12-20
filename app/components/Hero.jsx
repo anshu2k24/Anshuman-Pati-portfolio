@@ -14,14 +14,7 @@ export default function Hero() {
             </h1>
 
             <p className="max-w-xl text-xl leading-relaxed text-neutral-800 sm:text-2xl">
-              I’m an engineering student in Bengaluru working on machine unlearning,
-              LLM security and real-time computer vision.
-            </p>
-
-            <p className="max-w-xl text-lg leading-relaxed text-neutral-600">
-              I’m the first author of an{" "}
-              <a href="#writing" className="underline underline-offset-4">IEEE paper on anomaly detection in live video</a>. At DSCE, I give{" "}
-              <a href="#talks" className="underline underline-offset-4">technical talks and host events</a>.
+              I’m an engineering student in Bengaluru working on LLMs, their security and real-time computer vision.
             </p>
 
             <p className="text-base font-medium text-neutral-800">
