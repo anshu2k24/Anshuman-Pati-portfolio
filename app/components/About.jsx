@@ -57,13 +57,15 @@ export default function About() {
                 I study Information Science and Engineering at Dayananda Sagar College of Engineering in Bengaluru.
               </p>
               <p>
-                One of my favourite problems was getting our campus safety project, Drishti, to run
-                on a laptop. We had 6 GB of GPU memory to work with. I combined pose estimation,
-                object detection and segmentation to process live video at 22–25 frames per second.
+                How do you know a model has forgotten a fact? With nuLLm, I tested whether
+                changing the wording of a question could still bring that fact back. For Shatru,
+                I looked inside Phi-3-mini, tracking how its activations changed across 13 layers
+                when a hidden trigger appeared.
               </p>
               <p>
-                Lately I’ve been working on nuLLm. When a model is trained to forget a fact,
-                can it still give the answer away if you ask a different way?
+                On Drishti, I led a team of four building a campus safety system. We had 6 GB
+                of GPU memory on a laptop. I combined pose estimation, object detection and
+                segmentation to process live video at 22–25 frames per second.
               </p>
               <p>
                 Outside of coding, I edit videos for myself and my college club. I can spend

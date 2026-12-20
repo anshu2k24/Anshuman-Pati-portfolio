@@ -1,5 +1,6 @@
 "use client";
 
+import Socials from "./Socials";
 import PhotoCarousel from "./PhotoCarousel";
 
 export default function Hero() {
@@ -14,11 +15,13 @@ export default function Hero() {
             </h1>
 
             <p className="text-2xl sm:text-3xl font-medium text-neutral-800 leading-snug">
-              I build computer vision systems and study what language models remember.
+              I test what language models forget, look for hidden triggers, and build real-time computer vision systems.
             </p>
 
             <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed max-w-xl">
-              I’m an engineering student in Bengaluru, looking for an internship in applied AI or machine learning research.
+              I’m just as comfortable on stage as I am in the lab. I give{" "}
+              <a href="#talks" className="underline underline-offset-4">technical talks and host events</a>
+              {" "}at DSCE in Bengaluru. I’m looking for an internship in applied AI or ML research.
             </p>
 
             {/* Quick Access Channels & Action Buttons */}
@@ -39,26 +42,8 @@ export default function Hero() {
                 >
                   Get in touch
                 </a>
-
-                <a
-                  href="https://github.com/anshu2k24"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center bg-white text-neutral-800 border border-neutral-300 px-4.5 py-3.5 text-base font-medium rounded-xl hover:border-neutral-900 hover:text-neutral-900 transition-all shadow-xs"
-                >
-                  GitHub ↗
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/anshu2k24"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center bg-white text-neutral-800 border border-neutral-300 px-4.5 py-3.5 text-base font-medium rounded-xl hover:border-neutral-900 hover:text-neutral-900 transition-all shadow-xs"
-                >
-                  LinkedIn ↗
-                </a>
               </div>
-
+              <Socials id="intro-socials" />
             </div>
           </div>
 

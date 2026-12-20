@@ -3,20 +3,11 @@ import Link from "next/link";
 
 const FEATURED_PROJECTS = [
   {
-    name: "eRTMAC-NWIS",
-    year: "2026",
-    award: "Smart India Hackathon · Internal round",
-    tagline: "Drilling monitor and nearby well history",
-    desc: "Our console pairs live drilling measurements with incident reports from nearby wells. We used sensor readings from the Volve field and 129 historical incidents to put changes in the readings in context.",
-    stack: ["Supabase", "PostgreSQL", "WebSockets"],
-    codeLink: "https://github.com/anshu2k24/sih26",
-  },
-  {
     name: "nuLLm",
     year: "2026",
     award: "2nd Place, Udaya 2.0",
     tagline: "Testing what language models forget",
-    desc: "We trained a model on synthetic patient records, then asked it to forget selected facts. I implemented two unlearning methods and compared what the model still revealed with how well it answered unrelated questions.",
+    desc: "I implemented gradient ascent and negative preference optimization on models trained with synthetic patient records. I checked which facts still surfaced under different prompts and measured how well each model retained unrelated knowledge.",
     stack: ["Python", "Machine unlearning", "LLM evaluation"],
     codeLink: "https://github.com/anshu2k24/nuLLm",
   },
@@ -25,11 +16,31 @@ const FEATURED_PROJECTS = [
     year: "2026",
     slug: "shatru",
     award: "1st Place, Altaria v1.0 (Cyber & AI Track)",
-    tagline: "Runtime Backdoor Detection Engine for LLMs",
-    desc: "A black-box runtime backdoor detection engine for large language models built in a 24-hour sprint. Shatru monitors layerwise Shannon Entropy distributions across layers 6 to 18 in Phi-3-mini to detect Trojan activation spikes without access to model weights or pre-training datasets.",
+    tagline: "Detecting backdoors during inference",
+    desc: "In 24 hours, we built a prototype to flag a possible backdoor as a model runs. I tracked Shannon entropy across layers 6–18 of Phi-3-mini to see how a trigger affected the pattern of activations.",
     stack: ["Python", "Phi-3-mini", "Shannon Entropy", "PyTorch", "Transformers"],
     codeLink: "https://github.com/anshu2k24/shatru",
-    isAnchor: false,
+  },
+  {
+    name: "Drishti Scene Collector",
+    year: "2026",
+    paper: "https://ieeexplore.ieee.org/document/11832862",
+    award: "IEEE TEMSCON-ASPAC 2026",
+    tagline: "Real-time computer vision for campus safety",
+    desc: "I designed a YOLOv8 pipeline to spot events such as falls and crowd formation on live campus camera feeds. It ran at 22–25 FPS on an RTX 3050. I wrote up the system as first author for IEEE TEMSCON-ASPAC 2026.",
+    stack: ["YOLOv8", "RTSP", "Computer Vision", "Supabase", "Python"],
+  },
+];
+
+const OTHER_PROJECTS = [
+  {
+    name: "eRTMAC-NWIS",
+    year: "2026",
+    award: "Smart India Hackathon · Internal round",
+    tagline: "Drilling monitor and nearby well history",
+    desc: "Our console pairs live drilling measurements with incident reports from nearby wells. We used sensor readings from the Volve field and 129 historical incidents to put changes in the readings in context.",
+    stack: ["Supabase", "PostgreSQL", "WebSockets"],
+    codeLink: "https://github.com/anshu2k24/sih26",
   },
   {
     name: "Gani",
@@ -40,22 +51,7 @@ const FEATURED_PROJECTS = [
     desc: "Predicts and detects rockfalls in open-pit mines by fusing live vibration, tilt, and seismic telemetry from ESP32 microcontroller arrays with YOLOv8 visual detection into a Next.js multi-role dashboard with severity-tiered alerts.",
     stack: ["YOLOv8", "ESP32", "Next.js", "Python", "OpenCV", "IoT"],
     codeLink: "https://github.com/anshu2k24/gani",
-    isAnchor: false,
   },
-  {
-    name: "Drishti Scene Collector",
-    year: "2026",
-    slug: "writing",
-    award: "IEEE TEMSCON-ASPAC 2026",
-    tagline: "Autonomous Real-Time AI Surveillance System for Campus Safety",
-    desc: "Autonomous computer vision surveillance engine processing live campus RTSP feeds to detect medical collapses, falls, fights, and crowd formation. Multi-model YOLOv8 pipeline sustaining 22 to 25 FPS on a laptop RTX 3050 GPU with Supabase forensic logging.",
-    stack: ["YOLOv8", "RTSP", "Computer Vision", "Supabase", "Python"],
-    codeLink: "#",
-    isAnchor: true,
-  },
-];
-
-const OTHER_PROJECTS = [
   {
     name: "EcoAi",
     year: "2024",
@@ -94,7 +90,6 @@ const OTHER_PROJECTS = [
     context: "Appreciation Prize, MakerBlitz",
     desc: "Autonomous stabilization system for a physical model glider, utilizing an MPU6050 6-axis IMU for real-time pitch and roll correction.",
     stack: ["Arduino Uno", "MPU6050", "SG90 Servo"],
-    codeLink: "#",
   },
   {
     name: "NeroBot",
@@ -102,7 +97,6 @@ const OTHER_PROJECTS = [
     context: "Marine Robotics",
     desc: "Jellyfish-inspired underwater robot designed for marine plastic pollution detection and grasping with computer vision inference.",
     stack: ["YOLO", "OpenCV", "Arduino Uno"],
-    codeLink: "#",
   },
   {
     name: "PCFR",
@@ -110,27 +104,41 @@ const OTHER_PROJECTS = [
     context: "IoT Automation",
     desc: "Automated weather protection IoT mechanism that retracts outdoor clothes-drying racks under shelter upon rain detection.",
     stack: ["Arduino Uno", "Rain Sensor", "SG90 Servo"],
-    codeLink: "#",
   },
 ];
+
+function ProjectList({ projects }) {
+  return (
+    <div className="divide-y divide-neutral-200">
+      {projects.map((project) => (
+        <Entry key={project.name} title={project.name} meta={project.year + " · " + (project.tagline || project.context)}>
+          {project.award && <p className="font-medium">{project.award}</p>}
+          <p>{project.desc}</p>
+          <p className="text-sm text-neutral-600">{project.stack.join(" · ")}</p>
+          <div className="flex flex-wrap gap-5 empty:hidden">
+            {project.paper && <a href={project.paper}>Read on IEEE Xplore ↗</a>}
+            {project.slug && <Link href={`/projects/${project.slug}`}>Case study</Link>}
+            {project.codeLink && <a href={project.codeLink}>GitHub</a>}
+          </div>
+        </Entry>
+      ))}
+    </div>
+  );
+}
 
 export default function Projects() {
   return (
     <Section id="work" title="Projects">
-      <div id="projects" className="scroll-mt-24 divide-y divide-neutral-200">
-        {[...FEATURED_PROJECTS, ...OTHER_PROJECTS].map((project) => (
-          <Entry key={project.name} title={project.name} meta={project.year + " · " + (project.tagline || project.context)}>
-            {project.award && <p className="font-medium">{project.award}</p>}
-            <p>{project.desc}</p>
-            <p className="text-sm text-neutral-600">{project.stack.join(" · ")}</p>
-            <div className="flex flex-wrap gap-5">
-              {project.slug && (project.isAnchor
-                ? <a href="#writing">Read the paper</a>
-                : <Link href={`/projects/${project.slug}`}>Case study</Link>)}
-              {project.codeLink !== "#" && <a href={project.codeLink}>GitHub</a>}
-            </div>
-          </Entry>
-        ))}
+      <div id="projects" className="scroll-mt-24">
+        <ProjectList projects={FEATURED_PROJECTS} />
+        <details className="group/archive border-t border-neutral-200">
+          <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-medium text-blue-700">
+            <span className="group-open/archive:hidden">View more projects ({OTHER_PROJECTS.length})</span>
+            <span className="hidden group-open/archive:inline">Show fewer projects</span>
+            <span aria-hidden="true" className="text-xl group-open/archive:rotate-45">+</span>
+          </summary>
+          <ProjectList projects={OTHER_PROJECTS} />
+        </details>
       </div>
     </Section>
   );

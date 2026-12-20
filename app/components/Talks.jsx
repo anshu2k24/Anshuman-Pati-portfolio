@@ -2,28 +2,28 @@ import { Entry, Section } from "./Entries";
 
 const TALKS_AND_ACTIVITIES = [
   {
-    title: "Hackathon Technical Defense & Evaluation",
+    title: "Presenting Shatru to the judges",
     organization: "Altaria v1.0 & Genesis Club, DSCE",
     year: "2025 – 2026",
-    desc: "Defending system architecture, codebases, and edge ML pipelines before hackathon evaluation panels and industry judges. Managing judging platforms and local server infrastructure.",
+    desc: "At Altaria, I walked the judges through how Shatru looks for signs of a backdoor while a language model is running.",
   },
   {
-    title: "Technical Presentations & Dais Addresses",
+    title: "Technical talks on computer vision and robotics",
     organization: "ACM Chapter & Department Technical Sessions",
     year: "2025 – Present",
-    desc: "Presenting technical research on multi-model edge computer vision, runtime LLM telemetry, and edge robotics across student symposiums and technical gatherings.",
+    desc: "I speak to fellow students about how we process live camera feeds, what happens inside language models and how to run ML on limited hardware.",
   },
   {
-    title: "Keynote EMCEE & Formal Moderation",
+    title: "Hosting college events",
     organization: "PsychMic Club & Department Assemblies, DSCE",
     year: "2025 – Present",
-    desc: "Stage hosting, keynote speaker introductions, and formal event moderation across institutional assemblies, flagship guest lectures, and student convocations.",
+    desc: "As a PsychMic emcee, I’ve hosted around seven events, introducing guest speakers and guiding audiences through the programme.",
   },
 ];
 
 export default function Talks() {
   return (
-    <Section id="talks" title="Talks & campus life">
+    <Section id="talks" title="Speaking & hosting">
       {TALKS_AND_ACTIVITIES.map((talk) => (
         <Entry key={talk.title} title={talk.title} meta={talk.year}>
           <p className="font-medium">{talk.organization}</p>
