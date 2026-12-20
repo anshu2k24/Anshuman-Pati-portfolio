@@ -19,22 +19,17 @@
   font-family: var(--font-handwritten), cursive;
 }
 
-@keyframes continuous-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+.entry summary::-webkit-details-marker {
+  display: none;
 }
 
-.animate-continuous-marquee {
-  display: flex;
-  width: max-content;
-  animation: continuous-marquee 32s linear infinite;
+.entry a, .profile-links a {
+  color: #164db8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #b2c6ed;
 }
 
-.animate-continuous-marquee:hover {
-  animation-play-state: paused;
+.entry a:hover, .profile-links a:hover {
+  text-decoration-color: currentColor;
 }
-

@@ -25,7 +25,7 @@ export default function Hero() {
             <div className="space-y-3 pt-2">
               <div className="flex flex-wrap items-center gap-3">
                 <a
-                  href="https://drive.google.com/file/d/1pSNvC8wb6eBipCeX4HWb0emujOtJHFFa/view?usp=sharing"
+                  href="/Anshuman-Pati.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center bg-neutral-900 text-white px-6 py-3.5 text-base font-medium rounded-xl hover:bg-neutral-800 transition-all shadow-sm"
@@ -59,9 +59,6 @@ export default function Hero() {
                 </a>
               </div>
 
-              <span className="font-hand text-2xl text-blue-600 block">
-                grab my resume or explore my channels
-              </span>
             </div>
           </div>
 

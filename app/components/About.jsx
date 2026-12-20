@@ -20,7 +20,7 @@ export default function About() {
                   alt="Anshuman Pati at Dayananda Sagar Institutions podium"
                   fill
                   sizes="(max-width: 1024px) 100vw, 360px"
-                  className="object-cover object-[center_12%] scale-[1.65] origin-[center_16%] transition-transform duration-300"
+                  className="object-cover object-[center_12%]  transition-transform duration-300"
                   priority
                 />
               </div>
@@ -30,7 +30,7 @@ export default function About() {
             </div>
 
             {/* Academic Track Record */}
-            <div className="border border-neutral-200 rounded-2xl bg-white p-6 space-y-3.5 shadow-xs">
+            <div className="space-y-3.5 py-2">
               <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block font-medium">
                 Academic Background
               </span>

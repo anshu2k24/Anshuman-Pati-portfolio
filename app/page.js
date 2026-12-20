@@ -11,7 +11,6 @@ import Talks from "./components/Talks";
 import Honors from "./components/Honors";
 import Hackathons from "./components/Hackathons";
 import Leadership from "./components/Leadership";
-import Socials from "./components/Socials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -31,7 +30,6 @@ export default function Home() {
         <Honors />
         <Hackathons />
         <Leadership />
-        <Socials />
         <Contact />
       </main>
       <Footer />

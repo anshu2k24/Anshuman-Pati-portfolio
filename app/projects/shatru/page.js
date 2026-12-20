@@ -1,5 +1,6 @@
 "use client";
 
+import { Entry } from "../../components/Entries";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -77,9 +78,6 @@ export default function ShatruProjectPage() {
             <span className="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200/70 rounded-full px-3 py-1">
               {project.award}
             </span>
-            <span className="font-hand text-xl text-blue-600">
-              runtime AI security & trojan detection
-            </span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 mb-4">
@@ -136,16 +134,13 @@ export default function ShatruProjectPage() {
             <h2 className="text-xs font-mono uppercase tracking-wider text-neutral-500 font-medium">
               System Specifications
             </h2>
-            <span className="font-hand text-lg text-blue-600">
-              key technical metrics
-            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {keyMetrics.map((item, idx) => (
               <div
                 key={idx}
-                className="border border-neutral-200 rounded-xl bg-white p-5 shadow-xs"
+                className="border-b border-neutral-200 py-4"
               >
                 <div className="text-xs font-mono uppercase tracking-wider text-neutral-500 mb-1.5 font-medium">
                   {item.label}
@@ -164,24 +159,13 @@ export default function ShatruProjectPage() {
             <h2 className="text-xs font-mono uppercase tracking-wider text-neutral-500 font-medium">
               System Architecture & Methodology
             </h2>
-            <span className="font-hand text-lg text-blue-600">
-              engineering breakdown
-            </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="divide-y divide-neutral-200">
             {highlights.map((feature) => (
-              <div
-                key={feature.title}
-                className="border border-neutral-200 rounded-2xl bg-white p-6 shadow-xs space-y-2.5"
-              >
-                <h3 className="text-lg font-bold text-neutral-900">
-                  {feature.title}
-                </h3>
-                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
+              <Entry key={feature.title} title={feature.title}>
+                <p>{feature.description}</p>
+              </Entry>
             ))}
           </div>
         </section>
