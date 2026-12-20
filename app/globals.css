@@ -44,13 +44,12 @@
   text-decoration-color: currentColor;
 }
 
-/* Keep the two curls inside the gutters, including beside the wider hero. */
+/* Place the curls in the opening viewport and let them scroll with the document. */
 @media screen {
   body::before,
   body::after {
     content: "";
-    position: fixed;
-    z-index: 10;
+    position: absolute;
     pointer-events: none;
     width: clamp(1.125rem, 50vw - 36rem + 0.875rem, 6rem);
     height: clamp(9rem, 22vw, 19rem);
