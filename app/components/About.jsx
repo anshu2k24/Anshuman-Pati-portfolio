@@ -1,21 +1,13 @@
 import Image from "next/image";
+import TechStack from "./TechStack";
 
 export default function About() {
   return (
     <section id="about" className="border-t border-neutral-200/80 py-20 bg-white">
       <div className="max-w-5xl mx-auto px-6">
-        {/* Section Header */}
-        <div className="flex items-baseline justify-between border-b border-neutral-200 pb-4 mb-12">
-          <div className="flex items-center gap-3">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
-              About
-            </h2>
-            <span className="font-hand text-2xl text-blue-600">
-              who I am and how I build
-            </span>
-          </div>
-          <span className="text-sm font-mono text-neutral-400">Background</span>
-        </div>
+        <h2 className="mb-10 border-b border-neutral-200 pb-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+          About
+        </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Authentic Portrait & Academic Record */}
@@ -59,67 +51,26 @@ export default function About() {
             </div>
           </div>
 
-          {/* Right Column: Narrative & Technical Competencies */}
-          <div className="lg:col-span-8 space-y-8">
-            <div className="space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed">
-              <p className="text-2xl sm:text-3xl text-neutral-900 font-medium leading-snug">
-                I focus on the intersection of machine learning research and deployable, production software.
+          <div className="space-y-9 lg:col-span-8">
+            <div className="space-y-5 text-base leading-relaxed text-neutral-700 sm:text-lg">
+              <p className="text-2xl font-medium leading-snug text-neutral-900 sm:text-3xl">
+                I study Information Science and Engineering at Dayananda Sagar College of Engineering in Bengaluru.
               </p>
-
               <p>
-                Currently pursuing a Bachelor of Engineering in Information Science and
-                Engineering at Dayananda Sagar College of Engineering in Bengaluru.
-                Rather than training models in isolation, I build end-to-end pipelines that operate
-                under strict compute, bandwidth, and security constraints.
+                One of my favourite problems was getting our campus safety project, Drishti, to run
+                on a laptop. We had 6 GB of GPU memory to work with. I combined pose estimation,
+                object detection and segmentation to process live video at 22–25 frames per second.
               </p>
-
-              <p className="text-neutral-600">
-                Whether architecting multi-model edge vision networks for campus-wide anomaly detection,
-                or analyzing activation divergence across transformer layers during runtime inference without
-                access to weights, I care about engineering resilient systems that survive contact with real-world environments.
+              <p>
+                Lately I’ve been working on nuLLm. When a model is trained to forget a fact,
+                can it still give the answer away if you ask a different way?
+              </p>
+              <p>
+                Outside of coding, I edit videos for myself and my college club. I can spend
+                a surprising amount of time looking for the right shot to go with a line of voice-over.
               </p>
             </div>
-
-            {/* Categorized Technical Tooling (Clean Soft Cards) */}
-            <div className="border-t border-neutral-200 pt-6">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 font-medium">
-                  Core Technologies
-                </span>
-                <span className="font-hand text-xl text-blue-600">
-                  what I build with
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="border border-neutral-200 rounded-xl bg-neutral-50/70 p-4.5">
-                  <span className="text-xs font-medium text-neutral-500 block mb-1.5">
-                    Languages
-                  </span>
-                  <p className="text-sm font-semibold text-neutral-900 leading-snug">
-                    Python, JavaScript, C++, SQL
-                  </p>
-                </div>
-
-                <div className="border border-neutral-200 rounded-xl bg-neutral-50/70 p-4.5">
-                  <span className="text-xs font-medium text-neutral-500 block mb-1.5">
-                    AI & Computer Vision
-                  </span>
-                  <p className="text-sm font-semibold text-neutral-900 leading-snug">
-                    YOLOv8, Transformers, RAG, OpenCV, PyTorch
-                  </p>
-                </div>
-
-                <div className="border border-neutral-200 rounded-xl bg-neutral-50/70 p-4.5">
-                  <span className="text-xs font-medium text-neutral-500 block mb-1.5">
-                    Systems & Edge
-                  </span>
-                  <p className="text-sm font-semibold text-neutral-900 leading-snug">
-                    Next.js, Supabase, Docker, ESP32, RTSP
-                  </p>
-                </div>
-              </div>
-            </div>
+            <TechStack />
           </div>
         </div>
       </div>

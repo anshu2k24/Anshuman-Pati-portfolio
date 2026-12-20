@@ -14,12 +14,11 @@ export default function Hero() {
             </h1>
 
             <p className="text-2xl sm:text-3xl font-medium text-neutral-800 leading-snug">
-              I build machine learning systems that run under real-world compute and security constraints.
+              I build computer vision systems and study what language models remember.
             </p>
 
             <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed max-w-xl">
-              Focused on edge computer vision, runtime LLM security, and deployable systems architecture.
-              Studying Information Science and Engineering at Dayananda Sagar College of Engineering.
+              I’m an engineering student in Bengaluru, looking for an internship in applied AI or machine learning research.
             </p>
 
             {/* Quick Access Channels & Action Buttons */}

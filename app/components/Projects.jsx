@@ -2,6 +2,16 @@ import Link from "next/link";
 
 const FEATURED_PROJECTS = [
   {
+    name: "nuLLm",
+    year: "2026",
+    award: "2nd Place, Udaya 2.0",
+    tagline: "Testing what language models forget",
+    desc: "We trained a model on synthetic patient records, then asked it to forget selected facts. I implemented two unlearning methods and compared what the model still revealed with how well it answered unrelated questions.",
+    stack: ["Python", "Machine unlearning", "LLM evaluation"],
+    note: "DSCE hackathon",
+    codeLink: "https://github.com/anshu2k24/nuLLm",
+  },
+  {
     name: "Shatru",
     year: "2026",
     slug: "shatru",
@@ -103,18 +113,9 @@ export default function Projects() {
     <section id="work" className="border-t border-neutral-200/80 py-20 bg-[#FAFAF9]">
       <span id="projects" className="block -mt-20 pt-20" aria-hidden="true" />
       <div className="max-w-5xl mx-auto px-6">
-        {/* Section Header */}
-        <div className="flex items-baseline justify-between border-b border-neutral-200 pb-4 mb-12">
-          <div className="flex items-center gap-3">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
-              Featured Systems
-            </h2>
-            <span className="font-hand text-2xl text-blue-600">
-              flagship works and prototypes
-            </span>
-          </div>
-          <span className="text-sm font-mono text-neutral-400">Work</span>
-        </div>
+        <h2 className="mb-10 border-b border-neutral-200 pb-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+          Selected projects
+        </h2>
 
         {/* Featured Projects Cards */}
         <div className="space-y-8 mb-20">
@@ -172,7 +173,7 @@ export default function Projects() {
                   >
                     Read Research Details →
                   </a>
-                ) : (
+                ) : project.slug && (
                   <Link
                     href={`/projects/${project.slug}`}
                     className="inline-flex items-center text-sm sm:text-base font-medium bg-neutral-900 text-white px-6 py-2.5 rounded-xl hover:bg-neutral-800 transition-all shadow-xs"
