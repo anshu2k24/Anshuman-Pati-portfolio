@@ -1,0 +1,130 @@
+.ticket {
+  position: absolute;
+  top: -20px;
+  right: 70px;
+  z-index: 1;
+  display: grid;
+  padding: 8px 15px 6px 56px;
+  background: #ffdf65;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 #dba942, 0 7px 12px #0003;
+  color: #142768;
+  font-size: 16px;
+  line-height: 1.16;
+  letter-spacing: -.03em;
+  transform: rotate(4deg);
+  cursor: pointer;
+}
+.ticket span { font-size: 21px; }
+.ticket svg {
+  position: absolute;
+  height: 100%;
+  width: 46px;
+  left: 6px;
+  color: #ed4029;
+  background: linear-gradient(90deg, transparent 42%, currentColor 42% 58%, transparent 58%);
+}
+.ticket svg path { stroke-dasharray: 200; }
+.ticket:hover { transform: rotate(1deg) translateY(-3px); }
+.book {
+  margin: auto;
+  width: min(440px, 94vw);
+  max-height: 95dvh;
+  border-radius: 16px;
+  background: transparent;
+  color: #122066;
+}
+.book::backdrop { background: #080f20c9; }
+:global(html):has(.book[open]) { overflow: hidden; }
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: min(730px, 94dvh);
+  padding: 18px;
+  touch-action: pan-y pinch-zoom;
+  overflow: hidden;
+  position: relative;
+}
+.page button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 26px;
+  cursor: pointer;
+}
+.controls button { background: #122066; color: white; }
+.page button:disabled { opacity: .35; cursor: default; }
+.story {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px 4px;
+  text-align: center;
+}
+.story h2 {
+  font-size: clamp(36px, min(12vw, 7.5dvh), 58px);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+.story p { font-size: clamp(17px, 2.6dvh, 21px); line-height: 1.35; text-wrap: balance; }
+.story h2:first-child {
+  font-size: clamp(50px, 17vw, 88px);
+  transform: rotate(-6deg);
+  margin-bottom: 20px;
+}
+.story h2:first-child::before { content: "✳"; display: block; margin-bottom: .3em; }
+.photos {
+  position: relative;
+  width: 94%;
+  margin: 0 auto 10px;
+  aspect-ratio: 4/3;
+  max-width: 47dvh;
+  transform: rotate(-4deg);
+}
+.photos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 7px solid #fffdf2;
+  box-shadow: 0 6px 12px #0002;
+}
+.photos::after {
+  content: "";
+  position: absolute;
+  background: #fff8dac4;
+  width: 32%;
+  height: 24px;
+  left: 34%;
+  top: -12px;
+  transform: rotate(9deg);
+  clip-path: polygon(0 0,100% 4%,97% 45%,100% 100%,0 96%,3% 65%);
+}
+.photos img:nth-child(2) { transform: translate(-19%,28%) rotate(-10deg) scale(.58); }
+.photos img:nth-child(3) { transform: translate(21%,25%) rotate(14deg) scale(.59); }
+.photos:has(img + img) { margin-bottom: 22px; }
+@media (prefers-reduced-motion: reduce) {
+  .story i { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket { transition: transform .2s; }
+  .ticket:hover path, .ticket:has(+ .book[open]) path { transition: stroke-dashoffset .55s; stroke-dashoffset: 200; }
+  .story { animation: arrive .32s ease-out; }
+  .story i {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 16px;
+    background: #2752f4;
+    animation: fall 1.8s ease-in;
+    pointer-events: none;
+  }
+  .story i:nth-child(2n) { background: #ffdf65; }
+  .story i:nth-child(3n) { background: #85ffd5; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+@keyframes fall { to { transform: translateY(110dvh) rotate(720deg); } }

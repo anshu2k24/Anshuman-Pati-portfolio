@@ -2,6 +2,7 @@
 
 import Socials from "./Socials";
 import PhotoCarousel from "./PhotoCarousel";
+import Wrapped from "./Wrapped";
 
 export default function Hero() {
   return (
@@ -43,8 +44,9 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="order-first min-w-0 lg:order-last lg:col-span-6">
+          <div className="relative order-first min-w-0 lg:order-last lg:col-span-6">
             <PhotoCarousel />
+            <Wrapped />
           </div>
         </div>
       </div>
